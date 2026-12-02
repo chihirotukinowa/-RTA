@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RTA GACHA // 生活攻略ターミナル</title>
+<style>
+:root{--bg:#0a0708;--panel:#150f10;--line:#3a2a24;--tx:#f1e8d8;--dim:#a39482;--ac:#AF011C;--ac2:#d4af37;--neg:#ff6b6b;--pos:#7fc79a;
+--R:#a39482;--SR:#9b6bd6;--SSR:#d4af37;--UR:#ff3b57;color-scheme:dark;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(1000px 500px at 85% -10%,#3a0a18 0,transparent 60%),radial-gradient(800px 500px at -10% 100%,#25103a 0,transparent 60%),var(--bg);color:var(--tx);font:14px/1.6 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--ac);border-radius:4px;padding:14px}
+h1,.lg,.card h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.2em;color:var(--ac2);font-weight:700}
+.wide{grid-column:1/-1}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font-size:18px;letter-spacing:.18em;background:linear-gradient(90deg,var(--ac2),#ff5468);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal{font:700 38px/1.1 ui-monospace,Menlo,monospace}.bal small{font-size:13px;color:var(--dim)}
+.neg{color:var(--neg)}.pos{color:var(--pos)}
+input,button,textarea{font:inherit;color:var(--tx);background:#0d0809;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+input,textarea{width:100%}button{cursor:pointer;background:#1f1315}button:hover{border-color:var(--ac)}
+button.pri{background:linear-gradient(90deg,var(--ac),#5b2a86);border:0;font-weight:700}
+button.warn{border-color:var(--neg);color:var(--neg)}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:6px}.row>*{flex:1;min-width:80px}.row>button{flex:0 0 auto}
+label{font-size:11px;color:var(--dim);display:block}
+.prev{margin:8px 0;padding:8px;border:1px dashed var(--line);border-radius:6px;min-height:38px;color:var(--dim);font-size:13px}
+.rules{font-size:11px;color:var(--dim);margin:6px 0 0}
+.bar{height:6px;background:#0b0d15;border-radius:4px;overflow:hidden;margin:2px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.flag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line)}.flag.on{border-color:var(--UR);color:var(--UR);box-shadow:0 0 10px #ff3b5766}
+.list{max-height:300px;overflow:auto;display:grid;gap:6px}
+.it{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 10px;background:#0d0809;border-left:3px solid var(--line);border-radius:6px;font-size:13px}
+.it.UR{border-color:var(--UR)}.it.SSR{border-color:var(--SSR)}.it.SR{border-color:var(--SR)}.it.R{border-color:var(--R)}
+.tag{font-size:11px;color:var(--dim)}.me{background:#2a1238;border-color:var(--ac2)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ch{padding:8px;text-align:center;background:#0d0809;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.ch .em{font-size:28px}.ch.UR{border-color:var(--UR)}.ch.SSR{border-color:var(--SSR)}.ch.SR{border-color:var(--SR)}.ch.on{box-shadow:0 0 12px var(--ac)}.ch.lock{opacity:.35}
+#debuff{display:none;border-color:var(--neg);background:#2a0f18;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 18px #ff4d6d66}}
+#debuff ul{margin:6px 0 0;padding-left:18px}#debuff li.act{color:var(--neg);font-weight:700}
+#ov{position:fixed;inset:0;z-index:50;display:none;background:#000d;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#ov.show{display:flex}
+#cut{width:100%;text-align:center;font:900 clamp(40px,12vw,96px)/1.1 ui-monospace,Impact,sans-serif;letter-spacing:.1em;padding:18px 0;transform:skewX(-8deg);animation:cut .6s cubic-bezier(.2,1,.3,1) both;color:#fff;margin-bottom:14px}
+@keyframes cut{from{transform:translateX(-120%) skewX(-8deg);opacity:0}}
+#cut.UR{background:linear-gradient(90deg,transparent,#af011ccc,#d4af37aa,#af011ccc,transparent);text-shadow:0 0 30px #d4af37,0 0 60px var(--UR)}
+#cut.SSR{background:linear-gradient(90deg,transparent,#d4af3788,transparent);text-shadow:0 0 24px var(--SSR)}
+#cut.SR{background:linear-gradient(90deg,transparent,#9b6bd666,transparent);text-shadow:0 0 18px var(--SR)}
+#cut.R{background:linear-gradient(90deg,transparent,#9aa3b844,transparent)}
+#res{display:grid;gap:6px;width:min(560px,100%)}
+#res .it{animation:pop .4s both}#res .it.UR{color:var(--UR);box-shadow:0 0 14px currentColor}#res .it.SSR{color:var(--SSR);box-shadow:0 0 14px currentColor}#res .it>span{color:var(--tx)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#nv{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0a0708ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.lg{font-weight:900;letter-spacing:.18em;background:linear-gradient(90deg,var(--ac2),#ff5468);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.ln{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.ln a{color:var(--dim);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;font-size:13px}
+.ln a.on{color:#fff;background:#2a1238;box-shadow:inset 0 0 0 1px var(--ac2)}
+.pg{display:none}.pg.on{display:block}
+.hero{text-align:center;padding:34px 14px;background:linear-gradient(135deg,#4a0a14,#1a0d2b)}
+.hero h1{font-size:clamp(28px,7vw,48px);margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:18px 0 14px;text-align:left}
+.stats div{background:#0d0809;border:1px solid var(--line);border-radius:8px;padding:10px}.stats b{display:block;font-size:20px}
+footer{text-align:center;color:var(--dim);font-size:11px;padding:18px}
+</style></head><body><nav id="nv"><b class="lg">RTA//GACHA</b><div class="ln"><a href="#home">ホーム</a><a href="#rta">RTA</a><a href="#gacha">ガチャ</a><a href="#chars">キャラ</a><a href="#quests">依頼</a><a href="#items">持ち物</a></div><button id="mute"></button></nav>
+<main>
+<section class="card wide pg hero" data-p="home"><h1>RTA//GACHA</h1><p class="tag" style="font-size:14px;margin:0">生活と勉強を攻略して、ご褒美を引こう。</p><div class="stats" id="st"></div><div class="row" style="justify-content:center"><button onclick="location.hash='rta'">RTAを記録</button><button onclick="location.hash='quests'">今日の依頼</button><button class="pri" onclick="location.hash='gacha'">ガチャへ</button></div></section>
+<div id="debuff" class="card wide"><h2 style="color:var(--neg)">⚠ 借金／デバフ発動中</h2>
+<ul><li data-t="300">-300 pt以下: 視界制限（画面白黒）、嗜好品封印</li><li data-t="1000">-1,000 pt到達: 強制クエスト（スクワット50回 or 20分早歩き散歩）</li><li data-t="3000">-3,000 pt到達: 1日修道院モード（娯楽・SNS完全ゼロ）</li></ul></div>
+
+<section class="card pg" data-p="home"><h2>POINT BALANCE</h2>
+<div class="bal" id="bal"></div>
+<label style="margin-top:10px">手動増減（何で・何pt）</label>
+<div class="row" style="margin-top:2px"><div style="flex:2"><input id="ml" placeholder="理由 例: 模試で自己ベスト"></div><div><input id="mp" type="number" placeholder="±pt"></div><button id="mb">反映</button></div>
+<div class="row"><button id="ex">書き出し</button><button id="im">読み込み</button><button id="rst" class="warn">全データリセット</button></div><textarea id="bk" rows="2" placeholder="バックアップ用（書き出し／貼り付け）" style="margin-top:6px"></textarea><p class="rules" id="bm">「書き出し」で出た文字列をコピーして保管。復元は貼り付けて「読み込み」。</p></section>
+
+<section class="card pg" data-p="home"><h2>RANK // VS CPU</h2><div id="rk"></div></section>
+
+<section class="card pg" data-p="rta"><h2>RTA RECORD</h2>
+<label>タスク名</label><input id="tn" placeholder="例: 英語長文 2題">
+<div class="row"><div><label>目標（分）</label><input id="tg" type="number" min="0"></div><div><label>実績（分）</label><input id="ac" type="number" min="0"></div></div>
+<div class="prev" id="pv">目標と実績を入力すると結果をプレビューします</div>
+<button class="pri" id="add" style="width:100%">記録して反映</button>
+<p class="rules">WR 巻き10分以上 +300｜PB 巻き1〜9分 +150+分×10｜Clear 〜+1分以内 +100｜それ以外は0pt（ペナルティなし）。相棒ボーナス・リベンジ券は加算時のみ適用。CPUに勝つとRP獲得。</p></section>
+
+<section class="card pg" data-p="rta"><h2>PENALTY // 途中で遊んだ</h2>
+<div class="row" style="margin-top:0"><div style="flex:2"><label>何をした？</label><input id="pl" placeholder="例: YouTube"></div><div><label>分</label><input id="pm" type="number" min="1"></div><button class="warn" id="pb">記録</button></div>
+<p class="rules">1分あたり -10pt。「身代わり人形」を持っていれば1回無効化されます。</p></section>
+
+<section class="card wide pg" data-p="gacha"><h2>GACHA</h2>
+<div class="row" style="margin-top:0"><div>累計 <b id="tot"></b> 連<div class="tag">SR確定まで <b id="c10"></b>／SSR確定まで <b id="c50"></b>／UR天井まで <b id="c90"></b></div><div class="bar"><i id="pbar"></i></div>
+確定枠: <span class="flag" id="fl"></span></div></div>
+<div class="row"><button class="pri" id="g1">1連 ／ 1,000pt</button><button class="pri" id="g10">10連 ／ 9,000pt</button></div>
+<p class="rules">UR 3%｜SSR 12%｜SR 35%｜R 50%。10連以内にSR、50連以内にSSR確定（単発でも引き継ぎ）。URピックアップは「白銀の魔導姫アリア」。すり抜け後の次のURは本命確定。90連でUR確定。</p></section>
+
+<section class="card wide pg" data-p="chars"><h2>CHARACTERS // 相棒を選ぶとRTAでEXP獲得</h2><div class="cg" id="cg"></div>
+<p class="rules" id="cb"></p></section>
+
+<section class="card wide pg" data-p="quests"><h2>QUESTS // 住人の依頼（毎日更新）</h2><div class="list" id="qs"></div></section>
+<section class="card pg" data-p="items"><h2>INVENTORY</h2><div class="list" id="inv"></div></section>
+<section class="card wide pg" data-p="items"><h2>HISTORY</h2><div class="list" id="hist"></div></section>
+</main>
+<footer>RTA//GACHA ・ データはこのブラウザに自動保存されます</footer><div id="ov"><div id="cut"></div><div id="res"></div><div class="tag" style="margin-top:10px">タップで閉じる</div></div>
+
+<script>
+const $=id=>document.getElementById(id),K="rtagacha_v2",DAY=864e5,today=()=>new Date().toLocaleDateString("sv");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ===== 設定（ここを書き換えれば中身を変えられます） ===== */
+const CH=[["mina","見習い薬師ミナ","R","🧪"],["garo","鍛冶屋ガロ","R","🔨"],["nyaru","行商猫ニャル","R","🐈"],
+["luca","書庫番リュカ","SR","📚"],["sera","星読みのセラ","SR","🔭"],["verna","狩人ヴェルナ","SR","🏹"],
+["alma","錬金術師アルマ","SSR","⚗️"],["kai","竜騎士カイゼル","SSR","🐉"],["tsuki","月の巫女ツキ","SSR","🌙"],
+["chrono","時の賢者クロノ","UR","⏳"],["aria","白銀の魔導姫アリア","UR","👑"]].map(a=>({id:a[0],name:a[1],rar:a[2],em:a[3]}));
+const RW={UR:["丸1日オフ券","豪華ごはん・デリバリー券","欲しいもの購入権（上限3,000円）"],
+SSR:["好きなこと2時間タイム券","ご褒美スイーツ・カフェ券","朝寝坊+1時間券"],
+SR:["身代わり人形（遊びペナルティを1回無効化）","好きなおやつ1品券","休憩+15分券"],
+R:["リベンジ券（次のRTA獲得pt×1.5）","300ptボーナス","経験値の欠片（相棒EXP+40）"]};
+const DOLL=RW.SR[0],REV=RW.R[0],PT=RW.R[1],XP=RW.R[2];
+const QS=[["q1",0,"村長ガルド","朝、起床30分以内に机に座る",50,20],["q2",0,"宿屋の女将","英語音読 10分（長文を声に出して読む）",80,30],["q9",0,"図書館の老司書","英語リーディング 長文1題（時間を測って解く）",120,40],
+["q3",0,"村長ガルド","数学 10問（1セット目）",100,40],["q10",0,"村長ガルド","数学 10問（2セット目）",100,40],["q11",0,"村長ガルド","数学 10問（3セット目）",100,40],["q4",0,"学園の教官","物理 15問",150,50],["q12",0,"学園の教官","化学 15問",150,50],["q13",0,"図書館の老司書","政経 2セクション",120,40],["q14",0,"図書館の老司書","古文単語（範囲を決めて暗記→確認テスト）",80,30],
+["q5","luca","書庫番リュカ","過去問1年分を時間を測って解く",200,60],["q6","mina","見習い薬師ミナ","机まわりを片付けて回復薬づくり",60,25],
+["q7","garo","鍛冶屋ガロ","集中60分を鍛える",150,50],["q8","tsuki","月の巫女ツキ","23時までに就寝する",100,40]];
+const CPU=[{n:"CPU ヴォルト",b:80,g:9,s:.97},{n:"CPU ネメシス",b:200,g:7,s:.93},{n:"CPU アストラ",b:420,g:6,s:.9},{n:"CPU ゼロ",b:750,g:5,s:.85}];
+const TIER=[[0,"ブロンズ"],[100,"シルバー"],[250,"ゴールド"],[450,"プラチナ"],[700,"ダイヤ"],[1000,"マスター"],[1400,"レジェンド"]];
+/* ===== 状態 ===== */
+let S={pts:0,pulls:0,p90:0,p50:0,p10:0,flag:false,inv:{},hist:[],mute:false,chars:{},partner:null,rp:0,start:Date.now(),qd:{}};
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const fmt=n=>(n>0?"+":"")+n.toLocaleString();
+const log=(t,d)=>{S.hist.unshift({t,d,at:new Date().toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})});S.hist=S.hist.slice(0,100)};
+const lv=c=>Math.min(30,1+Math.floor(c.exp/100));
+const bonus=()=>{const c=S.chars[S.partner];return c?(lv(c)-1)+(c.star-1)*3:0};
+const addExp=n=>{const c=S.chars[S.partner];if(c)c.exp+=n};
+const rpOf=c=>c.b+Math.floor((Date.now()-S.start)/DAY*c.g);
+const tierOf=rp=>TIER.filter(t=>rp>=t[0]).pop();
+const opp=()=>{const a=CPU.slice().sort((x,y)=>rpOf(x)-rpOf(y));return a.find(c=>rpOf(c)>S.rp)||a[a.length-1]};
+function use(n,silent){if(!S.inv[n])return;S.inv[n]--;if(!S.inv[n])delete S.inv[n];if(!silent){log("チケット使用: "+n,0);render()}}
+/* ===== RTA ===== */
+function calc(tg,ac){const w=tg-ac;if(w>=10)return{w,r:"WR",p:300};if(w>=1)return{w,r:"PB",p:150+w*10};if(w>=-1)return{w,r:"Clear",p:100};return{w,r:"ミス",p:0}}
+function preview(){const tg=$("tg").value,ac=$("ac").value;if(tg===""||ac===""){$("pv").textContent="目標と実績を入力すると結果をプレビューします";return}
+const c=calc(+tg,+ac),o=opp();$("pv").innerHTML=`差分 <b>${c.w>0?"+":""}${c.w}分</b>／ランク <b>${c.r}</b>／<b class="${c.p?"pos":""}">${fmt(c.p)} pt</b>（相棒+${bonus()}%）<br>対戦相手: ${o.n}（${Math.round(+tg*o.s)}分）`}
+["tg","ac"].forEach(i=>$(i).oninput=preview);
+$("add").onclick=()=>{const tg=$("tg").value,ac=$("ac").value;if(tg===""||ac==="")return;
+const c=calc(+tg,+ac),o=opp();let p=c.p,note="";
+if(p>0){p=Math.round(p*(1+bonus()/100));if(S.inv[REV]>0){use(REV,true);p=Math.round(p*1.5);note=" リベンジ×1.5"}}
+const ct=Math.round(+tg*o.s),win=+ac<=ct;let gain=0;if(win){gain=20+(rpOf(o)>S.rp?10:0);S.rp+=gain}
+S.pts+=p;addExp(15+Math.floor(p/10));
+log(`[${c.r}] ${$("tn").value||"無題"} 目標${tg}/実績${ac}分${note}｜vs ${o.n}(${ct}分) ${win?"勝利 RP+"+gain:"敗北 ペナなし"}`,p);
+$("tn").value=$("tg").value=$("ac").value="";preview();tone(p>0?"ok":"ng");render()};
+$("mb").onclick=()=>{const v=parseInt($("mp").value);if(!v)return;S.pts+=v;log("手動: "+($("ml").value||"理由なし"),v);$("ml").value=$("mp").value="";render()};
+$("pb").onclick=()=>{const m=parseInt($("pm").value);if(!m||m<1)return;let d=-10*m,n="";
+if(S.inv[DOLL]>0){use(DOLL,true);d=0;n="（身代わり人形で無効）"}
+S.pts+=d;log(`遊んだ: ${$("pl").value||"無題"} ${m}分${n}`,d);$("pl").value=$("pm").value="";tone("ng");render()};
+$("ex").onclick=async()=>{const s=JSON.stringify(S);$("bk").value=s;$("bk").select();try{await navigator.clipboard.writeText(s);$("bm").textContent="コピーしました。メモ帳などに保管してください"}catch(e){$("bm").textContent="枠内の文字を全選択してコピーし、保管してください"}};
+$("im").onclick=()=>{try{const d=JSON.parse($("bk").value);if(typeof d.pts!="number"||!d.chars)throw 0;S=Object.assign(S,d);log("バックアップを読み込み",0);$("bk").value="";render();$("bm").textContent="読み込みました"}catch(e){$("bm").textContent="読み込めません。書き出した文字列をそのまま貼ってください"}};
+let rc=0;$("rst").onclick=()=>{if(!rc){rc=1;$("rst").textContent="本当に消す？もう一度";setTimeout(()=>{rc=0;$("rst").textContent="全データリセット"},3000);return}
+S={pts:0,pulls:0,p90:0,p50:0,p10:0,flag:false,inv:{},hist:[],mute:S.mute,chars:{},partner:null,rp:0,start:Date.now(),qd:{}};rc=0;$("rst").textContent="全データリセット";render()};
+/* ===== ガチャ ===== */
+function roll(){const x=Math.random()*100;let r=x<3?"UR":x<15?"SSR":x<50?"SR":"R";
+if(S.p90+1>=90)r="UR";else if(S.p50+1>=50&&r!="UR"&&r!="SSR")r="SSR";else if(S.p10+1>=10&&r=="R")r="SR";
+S.pulls++;S.p90=r=="UR"?0:S.p90+1;S.p50=(r=="UR"||r=="SSR")?0:S.p50+1;S.p10=r=="R"?S.p10+1:0;
+const C=id=>({t:"c",c:CH.find(c=>c.id==id)});let e,tag="";
+if(r=="UR"){if(S.flag||Math.random()<.5){e=C("aria");tag=S.flag?"確定枠で本命！":"本命！";S.flag=false}
+else{const a=RW.UR.map(n=>({t:"r",n})).concat([C("chrono")]);e=a[Math.random()*a.length|0];tag="すり抜け…次は本命確定";S.flag=true}}
+else{const a=RW[r].map(n=>({t:"r",n})).concat(CH.filter(c=>c.rar==r).map(c=>({t:"c",c})));e=a[Math.random()*a.length|0]}
+let name;
+if(e.t=="c"){const c=e.c;name=c.em+" "+c.name;const h=S.chars[c.id];
+if(!h){S.chars[c.id]={star:1,exp:0};if(!S.partner)S.partner=c.id;tag+=" NEW!"}else if(h.star<5){h.star++;tag+=" ★UP"}else{h.exp+=100;tag+=" EXP+100"}}
+else{name=e.n;if(name==PT){S.pts+=300;tag="自動+300pt"}else if(name==XP){addExp(40);tag="相棒EXP+40"}else S.inv[name]=(S.inv[name]||0)+1}
+return{rar:r,name,tag}}
+function gacha(k){const cost=k==1?1000:9000;if(S.pts<cost){tone("ng");$("pv").textContent="ポイントが足りません";return}
+S.pts-=cost;log(`ガチャ ${k}連`,-cost);const rs=[];for(let i=0;i<k;i++)rs.push(roll());
+rs.forEach(r=>log(`[${r.rar}] ${r.name} ${r.tag}`,0));
+const o=["R","SR","SSR","UR"],top=rs.reduce((a,r)=>o.indexOf(r.rar)>o.indexOf(a)?r.rar:a,"R"),cut=$("cut");
+cut.className=top;cut.textContent=top=="UR"?"★ UR ★":top;cut.style.animation="none";cut.offsetWidth;cut.style.animation="";
+$("res").innerHTML=rs.map((r,i)=>`<div class="it ${r.rar}" style="animation-delay:${.5+i*.12}s"><span><b>${r.rar}</b> ${esc(r.name)}</span><span class="tag">${r.tag}</span></div>`).join("");
+$("ov").classList.add("show");tone({UR:[523,659,784,1047,1319,1568],SSR:[523,659,784,1047],SR:[523,784],R:[440]}[top]);render()}
+$("g1").onclick=()=>gacha(1);$("g10").onclick=()=>gacha(10);$("ov").onclick=()=>$("ov").classList.remove("show");
+/* ===== 描画 ===== */
+function render(){const p=S.pts;$("bal").innerHTML=`<span class="${p<0?"neg":""}">${p.toLocaleString()}</span> <small>pt</small>`;
+$("tot").textContent=S.pulls;$("c10").textContent=10-S.p10;$("c50").textContent=50-S.p50;$("c90").textContent=90-S.p90;$("pbar").style.width=S.p90/90*100+"%";
+$("fl").className="flag"+(S.flag?" on":"");$("fl").textContent=S.flag?"ON（次のURは本命確定）":"OFF（次のURは50%で本命）";
+const d=$("debuff");d.style.display=p<0?"block":"none";d.querySelectorAll("li").forEach(li=>li.classList.toggle("act",p<=-li.dataset.t));
+document.documentElement.style.filter=p<=-300?"grayscale(1)":"";
+const t=tierOf(S.rp),nx=TIER.find(x=>x[0]>S.rp);
+const lb=CPU.map(c=>({n:c.n,rp:rpOf(c)})).concat([{n:"あなた",rp:S.rp,me:1}]).sort((a,b)=>b.rp-a.rp);
+$("rk").innerHTML=`<div style="font-size:20px;font-weight:700">${t[1]} <span class="tag">RP ${S.rp}${nx?" ／ 次の"+nx[1]+"まで "+(nx[0]-S.rp):" ／ MAX"}</span></div>`+
+`<div class="list" style="margin-top:8px;max-height:none">`+lb.map((x,i)=>`<div class="it ${x.me?"me":""}"><span>${i+1}位 ${x.n}</span><span class="tag">${tierOf(x.rp)[1]} ${x.rp} RP</span></div>`).join("")+`</div><p class="rules">CPUは毎日RPが伸びます。RTAで次の相手に勝って追い抜こう（負けてもRPは減りません）。</p>`;
+$("cg").innerHTML=CH.map(c=>{const h=S.chars[c.id];if(!h)return`<div class="ch lock ${c.rar}"><div class="em">❔</div>？？？<div class="tag">${c.rar}</div></div>`;
+return`<div class="ch ${c.rar} ${S.partner==c.id?"on":""}"><div class="em">${c.em}</div><b>${c.name}</b><div class="tag">${c.rar} ${"★".repeat(h.star)} Lv${lv(h)}</div><button data-c="${c.id}" style="margin-top:4px;padding:3px 8px">${S.partner==c.id?"相棒中":"相棒にする"}</button></div>`}).join("");
+$("cg").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.partner=b.dataset.c;render()});
+$("cb").textContent=S.partner?`相棒ボーナス: RTA・クエストの獲得pt +${bonus()}%（Lv上昇で+1%／★で+3%）`:"キャラを引いて相棒を選ぶと、RTAでEXPが貯まります。";
+const td=today();$("qs").innerHTML=QS.map(q=>{const lock=q[1]&&!S.chars[q[1]],dn=S.qd[q[0]]==td;
+return`<div class="it" style="${lock?"opacity:.4":""}"><span><b>${q[2]}</b>「${q[3]}」<br><span class="tag">${lock?"🔒 "+CH.find(c=>c.id==q[1]).name+"を仲間にすると解放":"+"+q[4]+"pt／EXP+"+q[5]}</span></span><button data-q="${q[0]}" ${lock||dn?"disabled":""}>${dn?"達成済":"完了"}</button></div>`}).join("");
+$("qs").querySelectorAll("button").forEach(b=>b.onclick=()=>{const q=QS.find(x=>x[0]==b.dataset.q),g=Math.round(q[4]*(1+bonus()/100));
+S.pts+=g;addExp(q[5]);S.qd[q[0]]=today();log(`依頼達成: ${q[2]}「${q[3]}」`,g);tone("ok");render()});
+const inv=Object.entries(S.inv);$("inv").innerHTML=inv.length?inv.map(([n,c])=>`<div class="it"><span>${esc(n)} <b>×${c}</b></span><button data-n="${esc(n)}">使う</button></div>`).join(""):'<span class="tag">チケットなし</span>';
+$("inv").querySelectorAll("button").forEach(b=>b.onclick=()=>use(b.dataset.n));
+$("hist").innerHTML=S.hist.length?S.hist.map(h=>`<div class="it"><span>${esc(h.t)}<br><span class="tag">${h.at}</span></span>${h.d?`<b class="${h.d<0?"neg":"pos"}">${fmt(h.d)}</b>`:""}</div>`).join(""):'<span class="tag">履歴なし</span>';
+const dq=QS.filter(q=>S.qd[q[0]]==today()).length,pc=S.chars[S.partner];
+$("st").innerHTML=`<div><span class="tag">所持pt</span><b class="${p<0?"neg":""}">${p.toLocaleString()}</b></div><div><span class="tag">ランク</span><b>${t[1]}</b></div><div><span class="tag">相棒</span><b>${pc?CH.find(c=>c.id==S.partner).em+" Lv"+lv(pc):"未設定"}</b></div><div><span class="tag">今日の依頼</span><b>${dq}/${QS.length}</b></div>`;
+$("mute").textContent=S.mute?"🔇 OFF":"🔊 ON";save()}
+$("mute").onclick=()=>{S.mute=!S.mute;render()};
+/* ===== 音 ===== */
+let AC;function tone(t){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+(t=="ok"?[660,880]:t=="ng"?[220,165]:t).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.12;
+o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.4)})}catch(e){}}
+render();
+const PG=["home","rta","gacha","chars","quests","items"];
+function route(){const h=location.hash.slice(1),p=PG.includes(h)?h:"home";
+document.querySelectorAll(".pg").forEach(e=>e.classList.toggle("on",e.dataset.p==p));
+document.querySelectorAll(".ln a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+p));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script></body></html>
